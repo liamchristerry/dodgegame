@@ -1,0 +1,130 @@
+[gd_scene load_steps=6 format=3 uid="uid://b2coad0gvw5js"]
+
+[ext_resource type="Script" path="res://Scene/Levels/level2.gd" id="1_r56y4"]
+[ext_resource type="PackedScene" uid="uid://cpba3dv2cufde" path="res://Scene/Player/player.tscn" id="2_wb70m"]
+[ext_resource type="PackedScene" uid="uid://bos7gh0pnx8fd" path="res://Scene/Camera/camera.tscn" id="3_hguep"]
+[ext_resource type="PackedScene" uid="uid://bqudtmc3folvb" path="res://Scene/Enemy/cannon.tscn" id="3_pj4tn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gi2ut"]
+size = Vector2(245, 14)
+
+[node name="level2" type="Node"]
+script = ExtResource("1_r56y4")
+PlayerScene = ExtResource("2_wb70m")
+
+[node name="camera" parent="." instance=ExtResource("3_hguep")]
+
+[node name="Start" type="Area2D" parent="."]
+position = Vector2(360, 900)
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Start"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -8.0
+offset_right = 9.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.247059, 1, 1)
+
+[node name="Label" type="Label" parent="Start"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Level2"
+
+[node name="Camera_Anchor1" type="Area2D" parent="."]
+position = Vector2(360, 480)
+metadata/_edit_lock_ = true
+
+[node name="Camera_Anchor2" type="Area2D" parent="."]
+position = Vector2(360, -300)
+metadata/_edit_lock_ = true
+
+[node name="Camera_Anchor3" type="Area2D" parent="."]
+position = Vector2(360, -1080)
+metadata/_edit_lock_ = true
+
+[node name="Checkpoint1" type="Area2D" parent="."]
+position = Vector2(360, 90)
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Checkpoint1"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -11.0
+offset_right = 12.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.372549, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint1"]
+position = Vector2(-1.5, 0)
+shape = SubResource("RectangleShape2D_gi2ut")
+
+[node name="Checkpoint2" type="Area2D" parent="."]
+position = Vector2(360, -690)
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Checkpoint2"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -11.0
+offset_right = 12.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.372549, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint2"]
+shape = SubResource("RectangleShape2D_gi2ut")
+
+[node name="Checkpoint3" type="Area2D" parent="."]
+position = Vector2(360, -1470)
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Checkpoint3"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -11.0
+offset_right = 12.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.372549, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint3"]
+shape = SubResource("RectangleShape2D_gi2ut")
+
+[node name="cannon" parent="." instance=ExtResource("3_pj4tn")]
+position = Vector2(-4, 231)
+
+[node name="Collectables" type="Node" parent="."]
+
+[connection signal="body_entered" from="Camera_Anchor1" to="camera" method="_on_camera_anchor_1_body_entered"]
+[connection signal="body_entered" from="Camera_Anchor2" to="camera" method="_on_camera_anchor_2_body_entered"]
+[connection signal="body_entered" from="Camera_Anchor3" to="camera" method="_on_camera_anchor_3_body_entered"]
+[connection signal="body_entered" from="Checkpoint1" to="." method="_on_checkpoint_1_body_entered"]
+[connection signal="body_entered" from="Checkpoint2" to="." method="_on_checkpoint_2_body_entered"]
+[connection signal="body_entered" from="Checkpoint3" to="." method="_on_checkpoint_3_body_entered"]

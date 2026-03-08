@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://b0cb3wml8b4l5"]
+
+[ext_resource type="Script" path="res://Scene/Collectables/diamonds.gd" id="1_frn43"]
+[ext_resource type="Texture2D" uid="uid://bm5x4y4tu4ooq" path="res://art/Items/platformPack_item001.png" id="2_kfi2b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w6j0j"]
+
+[node name="diamonds" type="Area2D"]
+collision_layer = 2
+script = ExtResource("1_frn43")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_kfi2b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_w6j0j")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

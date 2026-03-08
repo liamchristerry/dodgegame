@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://4d2vf2rl62l3"]
+
+[ext_resource type="Script" path="res://Scene/UI/pause.gd" id="1_d6bv3"]
+
+[node name="pause" type="CanvasLayer"]
+script = ExtResource("1_d6bv3")
+
+[node name="BackGround" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.537255, 0.537255, 0.537255, 0.568627)
+
+[node name="MainMenu" type="Button" parent="."]
+offset_left = 200.0
+offset_top = 222.0
+offset_right = 296.0
+offset_bottom = 253.0
+text = "Main Menu"
+
+[node name="Resume" type="Button" parent="."]
+offset_left = 384.0
+offset_top = 226.0
+offset_right = 480.0
+offset_bottom = 257.0
+text = "Resume"
+
+[connection signal="pressed" from="MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Resume" to="." method="_on_resume_pressed"]

@@ -1,0 +1,45 @@
+[gd_scene load_steps=2 format=3 uid="uid://cpqp12swkahcx"]
+
+[ext_resource type="Script" path="res://Scene/UI/levelcomplete.gd" id="1_8wmxo"]
+
+[node name="levelcomplete" type="Control"]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+script = ExtResource("1_8wmxo")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -72.0
+offset_top = 228.0
+offset_right = 81.0
+offset_bottom = 254.0
+grow_horizontal = 2
+text = "Level Completed!"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -183.0
+offset_top = 289.0
+offset_right = -30.0
+offset_bottom = 315.0
+grow_horizontal = 2
+text = "Continue?"
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 285.0
+offset_right = 94.0
+offset_bottom = 316.0
+text = "Next Level"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

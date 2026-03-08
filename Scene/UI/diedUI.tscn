@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwq4h05clqmeu"]
+
+[ext_resource type="Script" path="res://Scene/UI/diedUI.gd" id="1_mjhhk"]
+
+[node name="diedUI" type="CanvasLayer"]
+script = ExtResource("1_mjhhk")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 304.0
+offset_top = 107.0
+offset_right = 373.0
+offset_bottom = 133.0
+text = "You Died"
+
+[node name="Reload" type="Button" parent="."]
+offset_left = 195.0
+offset_top = 176.0
+offset_right = 429.0
+offset_bottom = 207.0
+text = "Reload From Last Checkpoint
+"
+
+[node name="MainMenu" type="Button" parent="."]
+offset_left = 238.0
+offset_top = 264.0
+offset_right = 411.0
+offset_bottom = 295.0
+text = "Return to Main Menu"
+
+[connection signal="pressed" from="Reload" to="." method="_on_reload_pressed"]
+[connection signal="pressed" from="MainMenu" to="." method="_on_main_menu_pressed"]

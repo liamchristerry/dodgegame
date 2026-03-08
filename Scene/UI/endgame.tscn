@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://dkp247xilqgg6"]
+
+[ext_resource type="Script" path="res://Scene/UI/endgame.gd" id="1_jdk6s"]
+
+[node name="endgame" type="CanvasLayer"]
+script = ExtResource("1_jdk6s")
+
+[node name="MainMenu" type="Button" parent="."]
+offset_left = 306.0
+offset_top = 223.0
+offset_right = 479.0
+offset_bottom = 254.0
+text = "Return to Main Menu"
+
+[node name="ThankYou" type="Label" parent="."]
+offset_left = 289.0
+offset_top = 119.0
+offset_right = 461.0
+offset_bottom = 145.0
+text = "Thank you for playing!"
+
+[connection signal="pressed" from="MainMenu" to="." method="_on_main_menu_pressed"]

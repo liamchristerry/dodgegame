@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7nc0yjs041is"]
+
+[ext_resource type="Script" path="res://Scene/Levels/levels.gd" id="1_by8sl"]
+[ext_resource type="PackedScene" uid="uid://cpba3dv2cufde" path="res://Scene/Player/player.tscn" id="2_teman"]
+
+[node name="level3" type="Node"]
+script = ExtResource("1_by8sl")
+PlayerScene = ExtResource("2_teman")
+
+[node name="Start" type="Area2D" parent="."]
+position = Vector2(454, 300)
+
+[node name="Top_Left" type="Area2D" parent="."]
+position = Vector2(75, 75)
+
+[node name="Bottom_Right" type="Area2D" parent="."]
+position = Vector2(1077, 573)
